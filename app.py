@@ -140,6 +140,11 @@ if "results" not in st.session_state:
     st.session_state.results = None
 
 if st.button("Review Transactions"):
+
+    # Prepare features for prediction
+    X = df.drop(columns=["Class"], errors="ignore")
+
+    # Generate predictions
     predictions = model.predict(X)
 
     results = df.copy()
